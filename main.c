@@ -1,0 +1,31 @@
+#include <stdio.h>
+
+/* Extract the Nibble from an 8-bit Register
+* Write a C program to extract a nibble (4-bit value) from an 8-bit register.
+*
+* The user provides an 8-bit integer (register value) and a nibble position (0 for lower nibble, 1 for upper nibble).
+* Your task is to extract and print the nibble’s decimal value.
+*/
+
+/*
+* @param[in] reg 8-bit integer (0-255) representing the register value.
+* @param[in] pos A nibble position (0 for lower, 1 for upper)
+* @param[out] The extracted 4-bit value (0-15).
+*/
+unsigned char extractNibble(unsigned char reg, int pos) {
+    /* lower nibble */
+    if (!pos)
+        reg &= 0x0F;
+    else
+        reg >>= 4;
+
+    return reg;
+}
+
+int main() {
+    unsigned char reg;
+    int pos;
+    scanf("%hhu %d", &reg, &pos);
+    printf("%d", extractNibble(reg, pos));
+    return 0;
+}
